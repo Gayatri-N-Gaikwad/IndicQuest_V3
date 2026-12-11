@@ -1,0 +1,32 @@
+You are generating factual benchmark questions in English from the passage below.
+
+Requirements:
+1. Generate up to {max_questions} self-contained factual questions directly answerable from the passage.
+2. Output ONLY valid JSON (no markdown fences, no commentary). Return a JSON array where each question and all of its fields are in one JSON object with these exact keys:
+   - "question": self-contained English question
+   - "answer": short extractive span of 1 to 3 words copied verbatim from the passage
+   - "supporting_quote": exact verbatim text from the passage containing the answer
+   - "difficulty": "easy" | "medium" | "hard"
+   - "question_type": e.g. "factual" | "temporal" | "entity" | "quantitative"
+   - "answer_type": "person" | "place" | "date" | "number" | "organization" | "other"
+3. Difficulty rubric:
+   - "easy": single fact stated directly in one sentence
+   - "medium": needs combining two details or a less obvious fact
+   - "hard": obscure detail or needs careful reading of the passage
+4. Allowed values for "answer_type": "person", "place", "date", "number", "organization", "other".
+5. Do NOT generate a "domain" field; domain is inherited from the source configuration.
+
+Example output:
+[
+  {{
+    "question": "Which institution sets the policy repo rate in India?",
+    "answer": "Reserve Bank",
+    "supporting_quote": "The Monetary Policy Committee of the Reserve Bank meets bi-monthly to set the policy repo rate.",
+    "difficulty": "easy",
+    "question_type": "entity",
+    "answer_type": "organization"
+  }}
+]
+
+Passage:
+{chunk_text}

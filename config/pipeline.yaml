@@ -1,0 +1,42 @@
+paths:
+  sources_config: config/sources.yaml
+  raw_dir: data/raw
+  chunks_file: data/chunks/chunks.jsonl
+  qa_file: data/qa/qa_raw.jsonl
+  validated_file: data/validated/qa_validated.jsonl
+  translated_file: data/translated/qa_translated.jsonl
+  qa_prompt_file: config/prompts/qa_generation.txt
+  translation_prompt_file: config/prompts/translation.txt
+
+extraction:
+  chunk_size_words: 300        # Target ~200-400 words per chunk
+  chunk_min_words: 200
+  chunk_max_words: 400
+  chunk_overlap_words: 40
+  request_timeout_seconds: 30
+
+generation:
+  # Default Gemma 3 model sized for 16 GB RAM / 4 GB VRAM; override per machine via OLLAMA_MODEL env var.
+  ollama_model: "gemma3:4b"
+  batch_size: 8
+  temperature: 0.2
+  max_questions_per_chunk: 3
+  timeout_seconds: 120
+
+validation:
+  min_answer_words: 1
+  max_answer_words: 3
+  deduplicate_questions: true
+
+translation:
+  gemini_model: "gemini-2.5-flash"
+  target_languages:
+    - hi
+    - mr
+    - bn
+    - pa
+    - gu
+  batch_size: 10
+  requests_per_minute: 15      # Free-tier rate limit
+  max_retries: 5
+  initial_backoff_seconds: 2.0

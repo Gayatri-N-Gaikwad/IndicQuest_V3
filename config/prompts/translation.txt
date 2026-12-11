@@ -1,0 +1,9 @@
+Translate the following English benchmark question and short extractive answer into {target_language_name} ({target_language_code}).
+
+Requirements:
+1. Preserve factual accuracy, named entities, dates, and numbers faithfully.
+2. Keep the translated answer concise and natural in the target language.
+3. Return ONLY valid JSON matching the input items, preserving each "qa_id".
+
+Input items (JSON):
+{items_json}
