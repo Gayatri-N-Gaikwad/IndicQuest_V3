@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import hashlib
+
 import pytest
 
 from indicquest.config import GenerationConfig
@@ -19,6 +21,7 @@ def test_qa_generator_stubs_raise_not_implemented() -> None:
         domain="economy",
         text="India's fiscal year runs from April to March.",
         word_count=8,
+        text_hash=hashlib.sha256(b"India's fiscal year runs from April to March.").hexdigest(),
     )
     client = OllamaClient(host="http://localhost:11434", model="gemma3:12b")
     cfg = GenerationConfig(

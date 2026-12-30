@@ -17,7 +17,7 @@ def test_load_pipeline_config_reads_yaml_and_env_override(
 
 
 def test_load_sources_config_has_three_examples() -> None:
-    sources = load_sources_config(Path("config/sources.yaml"))
+    sources = load_sources_config(Path("config/sources.example.yaml"))
     assert len(sources) == 3
     assert {src.type.value for src in sources} == {"pdf", "web"}
 

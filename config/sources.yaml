@@ -1,21 +1,89 @@
+# Active sources for scripts/01_extract.py. Add real article/PDF URLs here.
 sources:
-  - id: rbi_annual_report_placeholder
-    name: RBI Annual Report (Placeholder)
-    url_or_path: https://example.gov.in/documents/rbi-annual-report-placeholder.pdf
+  - id: ncert_class12_history_part1
+    name: NCERT Class 12 Themes in Indian History Part I
+    url_or_path: D:/Ollama/Documents/history_chapter1_12th.pdf
     type: pdf
-    domain: economy
+    domain: history
     language: en
-
-  - id: pib_science_release_placeholder
-    name: PIB Science & Technology Press Release (Placeholder)
-    url_or_path: https://example.gov.in/press-releases/science-placeholder
+  - id: ncert_class12_history_partch2
+    name: NCERT Class 12 Themes in Indian History Part I
+    url_or_path: D:/Ollama/Documents/history_ch2.pdf
+    type: pdf
+    domain: history
+    language: en
+  - id: ncert_class12_history_partch3
+    name: NCERT Class 12 Themes in Indian History Part I
+    url_or_path: D:/Ollama/Documents/history_ch3.pdf
+    type: pdf
+    domain: history
+    language: en
+  - id: ncert_class12_history_partch4
+    name: NCERT Class 12 Themes in Indian History Part I
+    url_or_path: D:/Ollama/Documents/history_ch4.pdf
+    type: pdf
+    domain: history
+    language: en
+  
+  - id: ISRO_002
+    name: Aditya-L1 Mission Details
+    url_or_path: "https://www.isro.gov.in/Aditya_L1-MissionDetails.html"
     type: web
-    domain: science_and_tech
+    domain: science
     language: en
 
-  - id: india_code_constitution_placeholder
-    name: Ministry of Law Policy Brief (Placeholder)
-    url_or_path: https://example.gov.in/policies/constitutional-overview-placeholder.pdf
-    type: pdf
-    domain: polity
+  - id: ISRO_003
+    name: Gaganyaan
+    url_or_path: "https://www.isro.gov.in/Gaganyaan.html"
+    type: web
+    domain: science
     language: en
+
+  - id: ISRO_004
+    name: Mars Orbiter Mission Spacecraft
+    url_or_path: "https://www.isro.gov.in/ISRO_EN/MarsOrbiterMissionSpacecraft.html"
+    type: web
+    domain: science
+    language: en
+
+  - id: ISRO_005
+    name: ISRO Profile
+    url_or_path: "https://www.isro.gov.in/ISRO_EN/profile.html"
+    type: web
+    domain: science
+    language: en
+
+  - id: ncert_class12_india_people_economy_ch1
+    name: NCERT Class 12 India People and Economy-ch1
+    url_or_path: D:/Ollama/Documents/geography_chapter1.pdf
+    type: pdf
+    domain: geography
+    language: en
+
+  - id: ncert_class12_india_people_economy_ch2
+    name: NCERT Class 12 India People and Economy-ch2
+    url_or_path: D:/Ollama/Documents/geo_chapter2.pdf
+    type: pdf
+    domain: geography
+    language: en
+
+  - id: india_physical_features_embassy
+    name: Embassy of India-India Physical Features
+    url_or_path: "https://www.indembassysweden.gov.in/page/india-physical-features/"
+    type: web
+    domain: geography
+    language: en
+    
+  - id : ncert_knowledge_traditions_india
+    name: NCERT Knowledge Traditions and Practices of India
+    url_or_path: D:/Ollama/Documents/culutre_11th_part1.pdf
+    type: pdf
+    domain: culture
+    language: en
+  - id: ministry_culture_annual_report
+    name: Ministry of Culture Annual Report
+    url_or_path: D:/Ollama/Documents/culture_india.pdf
+    type: pdf
+    domain: culture
+    language: en
+

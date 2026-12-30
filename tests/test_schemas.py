@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import hashlib
+
 import pytest
 from pydantic import ValidationError
 
@@ -19,21 +21,27 @@ def test_chunk_valid_round_trip() -> None:
         source_id="src1",
         domain="economy",
         text="Reserve Bank of India published the annual monetary report.",
-        page_or_section="Page 1",
+        page_start=1,
+        page_end=1,
+        section_title=None,
         word_count=9,
+        text_hash=hashlib.sha256(
+            b"Reserve Bank of India published the annual monetary report."
+        ).hexdigest(),
     )
     restored = Chunk.model_validate_json(chunk.model_dump_json())
     assert restored == chunk
 
 
 def test_chunk_rejects_zero_word_count() -> None:
-    with pytest.raises(ValidationError):
+    with pytest.raises(ValidationError, match="word_count"):
         Chunk(
             chunk_id="src1_0001",
             source_id="src1",
             domain="economy",
             text="Some text",
             word_count=0,
+            text_hash=hashlib.sha256(b"Some text").hexdigest(),
         )
 
 
