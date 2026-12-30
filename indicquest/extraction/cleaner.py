@@ -1,42 +1,104 @@
-"""Text normalization and boilerplate removal utilities for Stage 1."""
+"""Conservative normalization without rewriting factual source content."""
 
 from __future__ import annotations
 
+import re
+import unicodedata
+
 
 def normalize_whitespace(text: str) -> str:
-    """Collapse redundant whitespace, normalize line endings, and strip edges.
-
-    Args:
-        text: Raw extracted text.
-
-    Returns:
-        Whitespace-normalized string.
-    """
-    # TODO: Collapse multiple spaces/tabs and preserve paragraph breaks cleanly.
-    raise NotImplementedError("normalize_whitespace is not yet implemented.")
+    """Normalize line endings and horizontal spaces while retaining paragraphs."""
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    lines = [re.sub(r"[^\S\n]+", " ", line).strip() for line in text.split("\n")]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
 
 
 def strip_boilerplate(text: str) -> str:
-    """Remove recurring headers, footers, page numbers, and navigation artifacts.
-
-    Args:
-        text: Text with potential document boilerplate.
-
-    Returns:
-        Text with boilerplate patterns removed.
-    """
-    # TODO: Implement regex/heuristic filtering for headers, footers, and URLs.
-    raise NotImplementedError("strip_boilerplate is not yet implemented.")
+    """Remove recognizable navigation, PDF furniture and table debris."""
+    kept = []
+    for line in text.splitlines():
+        normalized = " ".join(line.split())
+        if not normalized:
+            kept.append("")
+            continue
+        if re.fullmatch(r"Page\s+\d+\s+of\s+\d+", normalized, re.I):
+            continue
+        if re.match(r"^Home\s*(?:[/›>»|].*)+$", normalized, re.I):
+            continue
+        if normalized.casefold() in {"more details", "choose language", "useful links"}:
+            continue
+        # Tables are deliberately omitted from the evidence text. Trafilatura is
+        # also called with include_tables=False, but this catches leftover rows.
+        if normalized.startswith("|") or re.fullmatch(r"[|+\-:\s]+", normalized):
+            continue
+        # Figure captions are handled in loaders.py, where a whole caption is visible.
+        # Dropping only its first line here would leave the rest as a broken sentence.
+        # Keep lines that hold only a number: they can be years or table values. Page
+        # numbers are removed earlier, by their position on the page (see layout.py).
+        kept.append(line)
+    text = "\n".join(kept)
+    # Repair punctuation that extraction sometimes joins to the next sentence.
+    text = re.sub(r"(?<=[.!?])(?=[A-Z\"“‘])", " ", text)
+    # Repair known word-boundary loss from the ISRO HTML pages. Generic splitting
+    # inside arbitrary lowercase words would damage names, so keep this explicit.
+    text = re.sub(r"\blaunchedonboard\b", "launched onboard", text, flags=re.I)
+    return text
 
 
 def clean_text(text: str) -> str:
-    """Run the full text cleaning pipeline on raw extracted document text.
+    """Normalize Unicode and spacing and remove narrowly identified boilerplate."""
+    text = unicodedata.normalize("NFC", text)
+    return normalize_whitespace(strip_boilerplate(text))
 
-    Args:
-        text: Raw document text.
 
-    Returns:
-        Cleaned text ready for chunking.
-    """
-    # TODO: Chain Unicode normalization, strip_boilerplate, and normalize_whitespace.
-    raise NotImplementedError("clean_text is not yet implemented.")
+# """Conservative normalization without rewriting factual source content."""
+
+# from __future__ import annotations
+
+# import re
+# import unicodedata
+
+
+# def normalize_whitespace(text: str) -> str:
+#     """Normalize line endings and horizontal spaces while retaining paragraphs."""
+#     text = text.replace("\r\n", "\n").replace("\r", "\n")
+#     lines = [re.sub(r"[^\S\n]+", " ", line).strip() for line in text.split("\n")]
+#     return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+
+
+# def strip_boilerplate(text: str) -> str:
+#     """Remove recognizable navigation, PDF furniture and table debris."""
+#     kept = []
+#     for line in text.splitlines():
+#         normalized = " ".join(line.split())
+#         if not normalized:
+#             kept.append("")
+#             continue
+#         if re.fullmatch(r"Page\s+\d+\s+of\s+\d+", normalized, re.I):
+#             continue
+#         if re.match(r"^Home\s*(?:[/›>»|].*)+$", normalized, re.I):
+#             continue
+#         if normalized.casefold() in {"more details", "choose language", "useful links"}:
+#             continue
+#         # Tables are deliberately omitted from the evidence text. Trafilatura is
+#         # also called with include_tables=False, but this catches leftover rows.
+#         if normalized.startswith("|") or re.fullmatch(r"[|+\-:\s]+", normalized):
+#             continue
+#         # Figure captions are handled in loaders.py, where a whole caption is visible.
+#         # Dropping only its first line here would leave the rest as a broken sentence.
+#         # Keep lines that hold only a number: they can be years or table values. Page
+#         # numbers are removed earlier, by their position on the page (see layout.py).
+#         kept.append(line)
+#     text = "\n".join(kept)
+#     # Repair punctuation that extraction sometimes joins to the next sentence.
+#     text = re.sub(r"(?<=[.!?])(?=[A-Z\"“‘])", " ", text)
+#     # Repair known word-boundary loss from the ISRO HTML pages. Generic splitting
+#     # inside arbitrary lowercase words would damage names, so keep this explicit.
+#     text = re.sub(r"\blaunchedonboard\b", "launched onboard", text, flags=re.I)
+#     return text
+
+
+# def clean_text(text: str) -> str:
+#     """Normalize Unicode and spacing and remove narrowly identified boilerplate."""
+#     text = unicodedata.normalize("NFC", text)
+#     return normalize_whitespace(strip_boilerplate(text))

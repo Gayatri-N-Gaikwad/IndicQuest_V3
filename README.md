@@ -86,3 +86,34 @@ python scripts/run_pipeline.py --config config/pipeline.yaml --resume
 | `notebooks/` | Ad-hoc exploration notebooks (never imported by `indicquest`) |
 | `tests/` | Unit tests mirroring every module in `indicquest/` |
 | `tasks.py` | Cross-platform Python task runner for Windows and POSIX environments |
+
+
+### Mixed PDF and HTML extraction
+
+Run from the project root after replacing placeholder entries in
+`config/sources.yaml` with actual local PDF paths or specific webpage/PDF URLs:
+
+```powershell
+python scripts/01_extract.py --config config/pipeline.yaml --resume
+```
+
+The loader fetches each URL once and detects PDF bytes or HTML content. The
+configured `type` is the expected type; mismatches are logged and actual content
+controls extraction. Source domains are inherited from the source entry, never
+inferred from a URL. Local paths are resolved from the working directory.
+
+Original files and provenance (URL/path, final location, retrieval time, and raw
+content hash) are saved under `data/raw`. Shared chunk records are appended to
+`data/chunks/chunks.jsonl`. Resume re-extracts sources and skips existing chunk
+IDs, so interrupted sources can finish. It does not replace older source versions;
+choose a new output path for a fresh dataset release. Non-resume runs reject an
+already populated output instead of overwriting it.
+
+Cleaning currently normalizes Unicode and whitespace, preserves paragraphs, and
+removes explicit standalone `Page N of M` markers. It does not reconstruct PDF
+columns, join cross-page paragraphs, filter all exercises/contents, run OCR,
+render JavaScript, crawl links, or verify official-source status. Inspect extracted
+content before QA generation. Blank PDF pages are skipped with warnings; sources
+with no extractable text fail explicitly. A source that
+fails is skipped and reported in `chunks_sources.csv`, and the command exits with code 1;
+fix the source and run again with `--resume`.

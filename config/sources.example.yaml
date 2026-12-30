@@ -1,0 +1,21 @@
+sources:
+  - id: rbi_annual_report_placeholder
+    name: RBI Annual Report (Placeholder)
+    url_or_path: https://example.gov.in/documents/rbi-annual-report-placeholder.pdf
+    type: pdf
+    domain: economy
+    language: en
+
+  - id: pib_science_release_placeholder
+    name: PIB Science & Technology Press Release (Placeholder)
+    url_or_path: https://example.gov.in/press-releases/science-placeholder
+    type: web
+    domain: science_and_tech
+    language: en
+
+  - id: india_code_constitution_placeholder
+    name: Ministry of Law Policy Brief (Placeholder)
+    url_or_path: https://example.gov.in/policies/constitutional-overview-placeholder.pdf
+    type: pdf
+    domain: polity
+    language: en

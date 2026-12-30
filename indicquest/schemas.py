@@ -7,10 +7,11 @@ Warning:
 
 from __future__ import annotations
 
+import hashlib
 from datetime import UTC, datetime
 from enum import StrEnum
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 
 class SourceType(StrEnum):
@@ -49,18 +50,77 @@ class TargetLanguage(StrEnum):
     GUJARATI = "gu"
 
 
-class Chunk(BaseModel):
-    """Extracted and normalized text chunk produced by Stage 1 (Extraction)."""
+# class Chunk(BaseModel):
+#     """Extracted and normalized text chunk produced by Stage 1 (Extraction)."""
 
-    chunk_id: str = Field(..., min_length=1, description="Unique deterministic chunk identifier.")
-    source_id: str = Field(..., min_length=1, description="Parent source identifier.")
-    domain: str = Field(..., min_length=1, description="Domain inherited from source config.")
-    text: str = Field(..., min_length=1, description="Cleaned passage text.")
-    page_or_section: str | None = Field(
-        default=None,
-        description="Optional PDF page number or web section heading.",
+#     chunk_id: str = Field(..., min_length=1, description="Unique deterministic chunk identifier.")
+#     source_id: str = Field(..., min_length=1, description="Parent source identifier.")
+#     domain: str = Field(..., min_length=1, description="Domain inherited from source config.")
+#     text: str = Field(..., min_length=1, description="Cleaned passage text.")
+#     page_or_section: str | None = Field(
+#         default=None,
+#         description="Optional PDF page number or web section heading.",
+#     )
+#     word_count: int = Field(..., ge=1, description="Word count of the chunk text.")
+
+
+class Chunk(BaseModel):
+    """Cleaned source passage produced by the extraction stage."""
+
+    chunk_id: str = Field(
+        ...,
+        min_length=1,
+        description="Deterministic identifier assigned by the chunker.",
     )
-    word_count: int = Field(..., ge=1, description="Word count of the chunk text.")
+    source_id: str = Field(..., min_length=1)
+    domain: str = Field(..., min_length=1)
+    text: str = Field(..., min_length=1)
+
+    page_start: int | None = Field(
+        default=None,
+        ge=1,
+        description="First PDF page, using one-based file positions.",
+    )
+    page_end: int | None = Field(
+        default=None,
+        ge=1,
+        description="Last PDF page, using one-based file positions.",
+    )
+    section_title: str | None = None
+
+    word_count: int = Field(..., ge=1)
+    text_hash: str = Field(
+        ...,
+        pattern=r"^[0-9a-f]{64}$",
+        description="SHA-256 of the exact UTF-8 chunk text.",
+    )
+    created_at: datetime = Field(
+        default_factory=lambda: datetime.now(UTC),
+        description="UTC creation time of this chunk record.",
+    )
+
+    @model_validator(mode="after")
+    def validate_chunk(self) -> Chunk:
+        """Check content measurements and PDF page references."""
+        if self.word_count != len(self.text.split()):
+            raise ValueError("word_count does not match text.")
+
+        expected_hash = hashlib.sha256(self.text.encode("utf-8")).hexdigest()
+
+        if self.text_hash != expected_hash:
+            raise ValueError("text_hash does not match text.")
+
+        if (self.page_start is None) != (self.page_end is None):
+            raise ValueError("Provide both page_start and page_end, or neither.")
+
+        if (
+            self.page_start is not None
+            and self.page_end is not None
+            and self.page_end < self.page_start
+        ):
+            raise ValueError("page_end must be greater than or equal to page_start.")
+
+        return self
 
 
 class QAItem(BaseModel):
