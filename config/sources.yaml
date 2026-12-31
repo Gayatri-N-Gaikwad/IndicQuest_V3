@@ -1,89 +1,213 @@
-# Active sources for scripts/01_extract.py. Add real article/PDF URLs here.
 sources:
-  - id: ncert_class12_history_part1
-    name: NCERT Class 12 Themes in Indian History Part I
-    url_or_path: D:/Ollama/Documents/history_chapter1_12th.pdf
+   # NCERT Class 10 - India and the Contemporary World II
+  - id: ncert_class10_history_chapter1
+    name: "NCERT Class 10 History - Chapter 1"
+    url_or_path: "D:/Ollama/Documents/History/Pdf/Ncert_10th/jess301.pdf"
     type: pdf
     domain: history
     language: en
-  - id: ncert_class12_history_partch2
-    name: NCERT Class 12 Themes in Indian History Part I
-    url_or_path: D:/Ollama/Documents/history_ch2.pdf
+
+  - id: ncert_class10_history_chapter2
+    name: "NCERT Class 10 History - Chapter 2"
+    url_or_path: "D:/Ollama/Documents/History/Pdf/Ncert_10th/jess302.pdf"
     type: pdf
     domain: history
     language: en
-  - id: ncert_class12_history_partch3
-    name: NCERT Class 12 Themes in Indian History Part I
-    url_or_path: D:/Ollama/Documents/history_ch3.pdf
+  - id: ncert_class10_history_chapter3
+    name: "NCERT Class 10 History - Chapter 3"
+    url_or_path: "D:/Ollama/Documents/History/Pdf/Ncert_10th/jess303.pdf"
     type: pdf
     domain: history
     language: en
-  - id: ncert_class12_history_partch4
-    name: NCERT Class 12 Themes in Indian History Part I
-    url_or_path: D:/Ollama/Documents/history_ch4.pdf
+
+  - id: ncert_class10_history_chapter4
+    name: "NCERT Class 10 History - Chapter 4"
+    url_or_path: "D:/Ollama/Documents/History/Pdf/Ncert_10th/jess304.pdf"
     type: pdf
     domain: history
     language: en
-  
-  - id: ISRO_002
-    name: Aditya-L1 Mission Details
-    url_or_path: "https://www.isro.gov.in/Aditya_L1-MissionDetails.html"
-    type: web
-    domain: science
-    language: en
 
-  - id: ISRO_003
-    name: Gaganyaan
-    url_or_path: "https://www.isro.gov.in/Gaganyaan.html"
-    type: web
-    domain: science
-    language: en
-
-  - id: ISRO_004
-    name: Mars Orbiter Mission Spacecraft
-    url_or_path: "https://www.isro.gov.in/ISRO_EN/MarsOrbiterMissionSpacecraft.html"
-    type: web
-    domain: science
-    language: en
-
-  - id: ISRO_005
-    name: ISRO Profile
-    url_or_path: "https://www.isro.gov.in/ISRO_EN/profile.html"
-    type: web
-    domain: science
-    language: en
-
-  - id: ncert_class12_india_people_economy_ch1
-    name: NCERT Class 12 India People and Economy-ch1
-    url_or_path: D:/Ollama/Documents/geography_chapter1.pdf
+  - id: ncert_class10_history_chapter5
+    name: "NCERT Class 10 History - Chapter 5"
+    url_or_path: "D:/Ollama/Documents/History/Pdf/Ncert_10th/jess305.pdf"
     type: pdf
-    domain: geography
+    domain: history
     language: en
-
-  - id: ncert_class12_india_people_economy_ch2
-    name: NCERT Class 12 India People and Economy-ch2
-    url_or_path: D:/Ollama/Documents/geo_chapter2.pdf
+    # NCERT Class 12 - Themes in Indian History Part I
+  - id: ncert_class12_history_part1_chapter1
+    name: "NCERT Class 12 Themes in Indian History Part I - Chapter 1"
+    url_or_path: "D:/Ollama/Documents/History/Pdf/Ncert_12th_p1/chapter1.pdf"
     type: pdf
-    domain: geography
+    domain: history
     language: en
 
-  - id: india_physical_features_embassy
-    name: Embassy of India-India Physical Features
-    url_or_path: "https://www.indembassysweden.gov.in/page/india-physical-features/"
+  - id: ncert_class12_history_part1_chapter2
+    name: "NCERT Class 12 Themes in Indian History Part I - Chapter 2"
+    url_or_path: "D:/Ollama/Documents/History/Pdf/Ncert_12th_p1/chapter2.pdf"
+    type: pdf
+    domain: history
+    language: en
+
+  - id: ncert_class12_history_part1_chapter3
+    name: "NCERT Class 12 Themes in Indian History Part I - Chapter 3"
+    url_or_path: "D:/Ollama/Documents/History/Pdf/Ncert_12th_p1/chapter3.pdf"
+    type: pdf
+    domain: history
+    language: en
+
+  - id: ncert_class12_history_part1_chapter4
+    name: "NCERT Class 12 Themes in Indian History Part I - Chapter 4"
+    url_or_path: "D:/Ollama/Documents/History/Pdf/Ncert_12th_p1/chapter4.pdf"
+    type: pdf
+    domain: history
+    language: en
+
+  # NCERT Class 12 - Themes in Indian History Part II
+
+  - id: ncert_class12_history_part2_chapter1
+    name: "NCERT Class 12 Themes in Indian History Part II - Chapter 1"
+    url_or_path: "D:/Ollama/Documents/History/Pdf/Ncert_12th_p2/lehs201.pdf"
+    type: pdf
+    domain: history
+    language: en
+  - id: ncert_class12_history_part2_chapter2
+    name: "NCERT Class 12 Themes in Indian History Part II - Chapter 2"
+    url_or_path: "D:/Ollama/Documents/History/Pdf/Ncert_12th_p2/lehs202.pdf"
+    type: pdf
+    domain: history
+    language: en
+
+  - id: ncert_class12_history_part2_chapter3
+    name: "NCERT Class 12 Themes in Indian History Part II - Chapter 3"
+    url_or_path: "D:/Ollama/Documents/History/Pdf/Ncert_12th_p2/lehs203.pdf"
+    type: pdf
+    domain: history
+    language: en
+
+  - id: ncert_class12_history_part2_chapter4
+    name: "NCERT Class 12 Themes in Indian History Part II - Chapter 4"
+    url_or_path: "D:/Ollama/Documents/History/Pdf/Ncert_12th_p2/lehs204.pdf"
+    type: pdf
+    domain: history
+    language: en
+  # NCERT Class 12 - Themes in Indian History Part III
+  - id: ncert_class12_history_part3_chapter1
+    name: "NCERT Class 12 Themes in Indian History Part III - Chapter 1"
+    url_or_path: "D:/Ollama/Documents/History/Pdf/Ncert_12th_p3/lehs301.pdf"
+    type: pdf
+    domain: history
+    language: en
+
+  - id: ncert_class12_history_part3_chapter2
+    name: "NCERT Class 12 Themes in Indian History Part III - Chapter 2"
+    url_or_path: "D:/Ollama/Documents/History/Pdf/Ncert_12th_p3/lehs302.pdf"
+    type: pdf
+    domain: history
+    language: en
+
+  - id: ncert_class12_history_part3_chapter3
+    name: "NCERT Class 12 Themes in Indian History Part III - Chapter 3"
+    url_or_path: "D:/Ollama/Documents/History/Pdf/Ncert_12th_p3/lehs303.pdf"
+    type: pdf
+    domain: history
+    language: en
+  - id: ncert_class12_history_part3_chapter4
+    name: "NCERT Class 12 Themes in Indian History Part III - Chapter 4"
+    url_or_path: "D:/Ollama/Documents/History/Pdf/Ncert_12th_p3/lehs304.pdf"
+    type: pdf
+    domain: history
+    language: en
+
+  # # # Individual PDF files
+  # - id: ignou_bhic_131
+  #   name: BHIC-131
+  #   url_or_path: "D:/Ollama/Documents/History/Pdf/BHIC-131.pdf"
+  #   type: pdf
+  #   domain: history
+  #   language: en
+  # - id: ignou_bhic_132e
+  #   name: BHIC-132E
+  #   url_or_path: "D:/Ollama/Documents/History/Pdf/BHIC-132E.pdf"
+  #   type: pdf
+  #   domain: history
+  #   language: en
+
+  - id: ignou_bhic_134_english
+    name: BHIC-134 (English)
+    url_or_path: "D:/Ollama/Documents/History/Pdf/BHIC-134(English).pdf"
+    type: pdf
+    domain: history
+    language: en
+
+  # - id: ignou_bhim_163_english
+  #   name: BHIM-163 English
+  #   url_or_path: "D:/Ollama/Documents/History/Pdf/BHIM-163 Eng.pdf"
+  #   type: pdf
+  #   domain: history
+  #   language: en
+
+  - id: maharashtra_class7_history
+    name: Maharashtra State Board Class 7 History
+    url_or_path: "D:/Ollama/Documents/History/Pdf/maharashtra_7th_history_only.pdf"
+    type: pdf
+    domain: history
+    language: en
+
+  # - id: indian_archaeology_2013_2014
+  #   name: Indian Archaeology 2013-2014
+  #   url_or_path: "D:/Ollama/Documents/History/Pdf/indian_archaeology_excavations.pdf"
+  #   type: pdf
+  #   domain: history
+  #   language: en
+
+  # Online institutional and archival sources
+  # - id: asi_history_view
+  #   name: Archaeological Survey of India - History
+  #   url_or_path: "https://asi.nic.in/HQ/history-view"
+  #   type: web
+  #   domain: history
+  #   language: en
+
+  # - id: asi_history_library
+  #   name: Archaeological Survey of India - History Library
+  #   url_or_path: "https://asi.nic.in/pages/library/History/hq"
+  #   type: web
+  #   domain: history
+  #   language: en
+
+  - id: national_archives_history
+    name: National Archives of India - History
+    url_or_path: "https://nationalarchives.nic.in/about-history.html"
     type: web
-    domain: geography
+    domain: history
     language: en
-    
-  - id : ncert_knowledge_traditions_india
-    name: NCERT Knowledge Traditions and Practices of India
-    url_or_path: D:/Ollama/Documents/culutre_11th_part1.pdf
-    type: pdf
-    domain: culture
+
+  - id: maharashtra_gazetteer_chanda_british
+    name: Maharashtra State Gazetteers - Chanda under the British 1854-1947
+    url_or_path: "https://gazetteers.maharashtra.gov.in/en/chanda-under-the-british-1854-1947/"
+    type: web
+    domain: history
     language: en
-  - id: ministry_culture_annual_report
-    name: Ministry of Culture Annual Report
-    url_or_path: D:/Ollama/Documents/culture_india.pdf
-    type: pdf
-    domain: culture
+
+  - id: maharashtra_gazetteer_ancient_bay
+    name: Maharashtra State Gazetteers - Ancient Bay
+    url_or_path: "https://gazetteers.maharashtra.gov.in/en/ancient-bay/"
+    type: web
+    domain: history
     language: en
+
+  - id: maharashtra_gazetteer_chanda_bhosales
+    name: Maharashtra State Gazetteers - Chanda under the Bhosales of Nagpur 1751-1853
+    url_or_path: "https://gazetteers.maharashtra.gov.in/en/chanda-under-the-bhosales-of-nagpur-1751-1853/"
+    type: web
+    domain: history
+    language: en
+
+  - id: museums_of_india_national_museum_hyderabad
+    name: Museums of India - National Museum Repository Record
+    url_or_path: "https://museumsofindia.gov.in/repository/museum/nkm_hyd"
+    type: web
+    domain: history
+    language: en
+
 
