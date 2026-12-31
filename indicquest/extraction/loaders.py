@@ -276,7 +276,8 @@ def load_web_page(url: str, timeout_seconds: int) -> list[RawDocument]:
 #             blocks = [block for block in blocks if block.strip()]
 #             if not blocks:
 #                 logger.warning(
-#                     "Source %s page %d has no text; check it, then add it to SKIP_PAGES or OCR it.",
+#                     "Source %s page %d has no text; check it, then add it to "
+#                     "SKIP_PAGES or OCR it.",
 #                     source.id,
 #                     page_number,
 #                 )
@@ -514,6 +515,11 @@ def load_web_page(url: str, timeout_seconds: int) -> list[RawDocument]:
 # def load_web_page(url: str, timeout_seconds: int) -> list[RawDocument]:
 #     """Load a source expected to be HTML; use load_source for curated metadata."""
 #     source = SourceEntry(
-#         id=url, name=url, url_or_path=url, type=SourceType.WEB, domain="unspecified", language="und"
+#         id=url,
+#         name=url,
+#         url_or_path=url,
+#         type=SourceType.WEB,
+#         domain="unspecified",
+#         language="und",
 #     )
 #     return load_source(source, Path("data/raw"), timeout_seconds)

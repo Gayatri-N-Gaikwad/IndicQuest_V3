@@ -317,7 +317,11 @@ def chunk_text(
 #         actual_page_start, actual_page_end = page_start, page_end
 #         if page_offsets:
 #             chunk_left, chunk_right = spans[start][1], spans[end - 1][2]
-#             touched = [page for page, left, right in page_offsets if left < chunk_right and right > chunk_left]
+#             touched = [
+#                 page
+#                 for page, left, right in page_offsets
+#                 if left < chunk_right and right > chunk_left
+#             ]
 #             actual_page_start, actual_page_end = min(touched), max(touched)
 #         words = count_words(passage)
 #         digest = hashlib.sha256(passage.encode("utf-8")).hexdigest()

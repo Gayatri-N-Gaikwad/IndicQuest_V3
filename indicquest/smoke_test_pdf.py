@@ -19,7 +19,7 @@ def main() -> None:
     """Process pages until the target is reached, retaining the entire last page."""
     config = load_pipeline_config(PROJECT_ROOT / "config/pipeline.yaml")
     collected: list[Chunk] = []
-    with pymupdf.open(PDF_PATH) as pdf:
+    with pymupdf.open(PDF_PATH) as pdf:  # type: ignore[no-untyped-call]
         print(f"PDF pages: {pdf.page_count}")
         for page_index in range(pdf.page_count):
             page_number = page_index + 1
