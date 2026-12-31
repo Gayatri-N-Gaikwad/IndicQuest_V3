@@ -13,7 +13,7 @@ SHIFT = 29
 _CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 _RUN = re.compile(r"[^ \t\r\n]*\x03[^ \t\r\n]*")
 _BULLET = re.compile(r"(?m)^[ \t]*q[ \t]+(?=\S)")  # remaining lone 'q' bullets
-_LIST_MARK = re.compile("[\x07\uf0a7\uf0b7\uf0d8\uf076]")  # bullets from symbol fonts
+_LIST_MARK = re.compile("[\x07\uf0a7\uf0b7\uf0d8\uf076\uf06c\uf0fc]")  # bullets from symbol fonts
 _ORNAMENT = re.compile(r"\u00c0{2,}")  # decorative *** at chapter ends
 
 

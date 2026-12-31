@@ -24,7 +24,7 @@ PREVIEW_CHARACTERS = 300
 _ODD_SYMBOL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ufffd\ue000-\uf8ffÜÀ¾¦]")
 _REPEATED_WORDS = re.compile(r"\b(\w{3,}(?: \w+){1,5}) \1\b", re.IGNORECASE)
 _LIST_START = re.compile(r"^[\s•▪➢*–-]*(?:\d|\()")
-_OLD_FONT_TOKEN = re.compile(r"(?:Hkk|f['’]k|vfH|\{[A-Za-z]|\[[A-Za-z])", re.IGNORECASE)
+_OLD_FONT_TOKEN = re.compile(r"(?:Hkk|f['’]k|vfH|\{[A-Za-z]|\[k)")
 _FORMULA_OPERATOR = r"[=×÷*/+\-−–]"
 _BROKEN_OPERATOR_PAIR = re.compile(r"(?:[=×÷*/]\s*[=×÷*/]|[+\-−–*/×÷]\s*=)")
 _FORMULA_EDGE = re.compile(r"(?:^\s*[×÷=]|[×÷=]\s*$)")
