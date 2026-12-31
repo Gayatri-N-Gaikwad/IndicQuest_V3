@@ -200,7 +200,13 @@ def find_body_style(pages: list[PdfPage]) -> BodyStyle:
     for (font, size), count in by_style.items():
         if font in fonts:
             sizes[size] += count
-    return BodyStyle(frozenset(fonts), sizes.most_common(1)[0][0])
+    body_size = sizes.most_common(1)[0][0]
+    # Some books set the lesson text in several fonts. Boxes use another size.
+    for font in main_on_pages:
+        font_sizes = {size: n for (name, size), n in by_style.items() if name == font}
+        if max(font_sizes, key=lambda size: font_sizes[size]) == body_size:
+            fonts.add(font)
+    return BodyStyle(frozenset(fonts), body_size)
 
 
 def mark_page_furniture(pages: list[PdfPage]) -> None:
@@ -279,6 +285,9 @@ def split_boxes(page: PdfPage, style: BodyStyle) -> PageText:
     result = PageText()
     for block in page.blocks:
         # A caption too long to remove is a passage: remove only its "Fig. 4.3" line.
+        if not is_caption(block.text):
+            first = block.lines[0]
+            first.text = re.sub(r"^Fig\. ?\d+(?:\.\d+)?[a-z]? ?[—–] ?(?=\S)", "", first.text)
         if len(block.lines) > 1 and is_figure_label(block.lines[0].text):
             if not is_caption(block.text):
                 result.removed.append(("caption", PdfBlock([block.lines.pop(0)])))

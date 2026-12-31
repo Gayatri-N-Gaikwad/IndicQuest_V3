@@ -55,6 +55,8 @@ _NUMBER_WORDS = (
     "fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty "
     "sixty seventy eighty ninety hundred".split()
 )
+# "9.3.1 Effects on trade" opens a new section, so it ends an exercise.
+_SECTION_NUMBER = re.compile(r"\d{1,2}(?:\.\d{1,2})+\s+[A-Z]")
 _TITLE_CASE_START = re.compile(r"^[A-Z][a-z]")
 
 
@@ -199,6 +201,8 @@ def cut_exercises(
     for block in ordered:
         if is_exercise_heading(block.text):
             in_exercise = True
+        elif in_exercise and _SECTION_NUMBER.match(block.text.strip()):
+            in_exercise = False
         elif in_exercise and is_heading_size(block, style):
             in_exercise = is_prompt_heading(block.text) or is_exercise_item(block.text)
         (exercise if in_exercise else kept).append(block)

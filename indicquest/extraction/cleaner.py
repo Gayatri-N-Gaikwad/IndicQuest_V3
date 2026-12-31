@@ -23,6 +23,8 @@ def strip_boilerplate(text: str) -> str:
             continue
         if re.fullmatch(r"Page\s+\d+\s+of\s+\d+", normalized, re.I):
             continue
+        if re.fullmatch(r"Reprint \d{4}-\d{2}|Source", normalized):
+            continue
         if re.match(r"^Home\s*(?:[/›>»|].*)+$", normalized, re.I):
             continue
         if normalized.casefold() in {"more details", "choose language", "useful links"}:

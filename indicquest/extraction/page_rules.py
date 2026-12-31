@@ -39,7 +39,9 @@ _EXERCISE_HEADING = re.compile(
     r"exercises?|(?:review |practice |model )?questions|write in brief|"
     r"answer in(?: about)? [\d–-]+ words|"
     r"answer the following(?: questions?)?(?: in(?: about)? [\d–-]+ words)?|"
-    r"write (?:a )?(?:short )?(?:essay|notes?)\b.{0,60}|map work|project \(any one\)|"
+    r"write (?:a )?(?:short )?(?:essay|notes?)\b.{0,60}|map work|project \((?:any|choose) one\)|"
+    r"check your progress(?: exercises?)?(?: ?[-–]? ?\d+)?|"
+    r"(?:\d+(?:\.\d+)* )?(?:suggested readings?.{0,20}|answers? to check your progress.{0,12})|"
     r"(?:if you would like to know more|for more information).{0,40}",
     re.IGNORECASE,
 )
