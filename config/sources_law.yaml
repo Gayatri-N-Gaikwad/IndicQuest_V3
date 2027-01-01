@@ -1,0 +1,150 @@
+sources:
+  # NCERT Class 11 - Indian Constitution at Work, 2026-27 edition (trimmed: exercises and website pages removed)
+  - id: ncert_class11_constitution_ch01
+    name: "NCERT Class 11 Indian Constitution at Work - Chapter 1"
+    url_or_path: "D:/L3Cube Labs/Law Sources Updated/cleaned_v2/ncert11_ch01_why_and_how_p01-23.pdf"
+    type: pdf
+    domain: law
+    language: en
+
+  - id: ncert_class11_constitution_ch02
+    name: "NCERT Class 11 Indian Constitution at Work - Chapter 2"
+    url_or_path: "D:/L3Cube Labs/Law Sources Updated/cleaned_v2/ncert11_ch02_rights_p01-24.pdf"
+    type: pdf
+    domain: law
+    language: en
+
+  - id: ncert_class11_constitution_ch03
+    name: "NCERT Class 11 Indian Constitution at Work - Chapter 3"
+    url_or_path: "D:/L3Cube Labs/Law Sources Updated/cleaned_v2/ncert11_ch03_election_representation_p01-25.pdf"
+    type: pdf
+    domain: law
+    language: en
+
+  - id: ncert_class11_constitution_ch04
+    name: "NCERT Class 11 Indian Constitution at Work - Chapter 4"
+    url_or_path: "D:/L3Cube Labs/Law Sources Updated/cleaned_v2/ncert11_ch04_executive_p01-20.pdf"
+    type: pdf
+    domain: law
+    language: en
+
+  - id: ncert_class11_constitution_ch05
+    name: "NCERT Class 11 Indian Constitution at Work - Chapter 5"
+    url_or_path: "D:/L3Cube Labs/Law Sources Updated/cleaned_v2/ncert11_ch05_legislature_p01-23.pdf"
+    type: pdf
+    domain: law
+    language: en
+
+  - id: ncert_class11_constitution_ch06
+    name: "NCERT Class 11 Indian Constitution at Work - Chapter 6"
+    url_or_path: "D:/L3Cube Labs/Law Sources Updated/cleaned_v2/ncert11_ch06_judiciary_p01-23.pdf"
+    type: pdf
+    domain: law
+    language: en
+
+  - id: ncert_class11_constitution_ch07
+    name: "NCERT Class 11 Indian Constitution at Work - Chapter 7"
+    url_or_path: "D:/L3Cube Labs/Law Sources Updated/cleaned_v2/ncert11_ch07_federalism_p01-23.pdf"
+    type: pdf
+    domain: law
+    language: en
+
+  - id: ncert_class11_constitution_ch08
+    name: "NCERT Class 11 Indian Constitution at Work - Chapter 8"
+    url_or_path: "D:/L3Cube Labs/Law Sources Updated/cleaned_v2/ncert11_ch08_local_governments_p01-18.pdf"
+    type: pdf
+    domain: law
+    language: en
+
+  - id: ncert_class11_constitution_ch09
+    name: "NCERT Class 11 Indian Constitution at Work - Chapter 9"
+    url_or_path: "D:/L3Cube Labs/Law Sources Updated/cleaned_v2/ncert11_ch09_living_document_p01-22.pdf"
+    type: pdf
+    domain: law
+    language: en
+
+  - id: ncert_class11_constitution_ch10
+    name: "NCERT Class 11 Indian Constitution at Work - Chapter 10"
+    url_or_path: "D:/L3Cube Labs/Law Sources Updated/cleaned_v2/ncert11_ch10_philosophy_p01-20.pdf"
+    type: pdf
+    domain: law
+    language: en
+
+  # IGNOU course units
+  - id: ignou_ble001_block1_rule_of_law
+    name: "IGNOU BLE-001 Block 1 - Rule of Law: Principles and Concerns"
+    url_or_path: "D:/L3Cube Labs/Law Sources Updated/cleaned_v2/ble001_block1_rule_of_law.pdf"
+    type: pdf
+    domain: law
+    language: en
+
+  - id: ignou_bsw131_block3_legal_literacy
+    name: "IGNOU BSW-131 Block 3 Units 1-2 - Basics of Legal Literacy"
+    url_or_path: "D:/L3Cube Labs/Law Sources Updated/cleaned_v2/bsw131_block3_units01-02_p01-46.pdf"
+    type: pdf
+    domain: law
+    language: en
+
+  - id: ignou_bgs011_unit06_legal_system
+    name: "IGNOU BGS-011 Unit 6 - Understanding Indian Legal System"
+    url_or_path: "D:/L3Cube Labs/Law Sources Updated/cleaned_v2/bgs011_unit06_indian_legal_system.pdf"
+    type: pdf
+    domain: law
+    language: en
+
+  # Official webpages
+  - id: nhrc_human_rights_framework
+    name: "NHRC - Human Rights Protection Framework in India"
+    url_or_path: "https://nhrc.nic.in/human-rights-framework"
+    type: web
+    domain: law
+    language: en
+
+  - id: sci_constitution
+    name: "Supreme Court of India - Constitution"
+    url_or_path: "https://www.sci.gov.in/constitution"
+    type: web
+    domain: law
+    language: en
+
+  - id: ignou_ble001_block2_rights_and_duties
+    name: "IGNOU BLE-001 Block 2 - Rights and Duties"
+    url_or_path: "D:/L3Cube Labs/Law Sources Updated/cleaned_v2/ble001_block2_rights_and_duties.pdf"
+    type: pdf
+    domain: law
+    language: en
+
+  - id: ignou_ble001_block3_institutional_mechanisms
+    name: "IGNOU BLE-001 Block 3 - Institutional Mechanisms"
+    url_or_path: "D:/L3Cube Labs/Law Sources Updated/cleaned_v2/ble001_block3_institutional_mechanisms.pdf"
+    type: pdf
+    domain: law
+    language: en
+
+  - id: ignou_ble001_block4_access_to_justice
+    name: "IGNOU BLE-001 Block 4 - Access to Justice"
+    url_or_path: "D:/L3Cube Labs/Law Sources Updated/cleaned_v2/ble001_block4_access_to_justice.pdf"
+    type: pdf
+    domain: law
+    language: en
+
+  - id: ignou_bpsc102_block1_constitution
+    name: "IGNOU BPSC-102 Block 1 - Constitutional Government and Democracy in India"
+    url_or_path: "D:/L3Cube Labs/Law Sources Updated/cleaned_v2/bpsc102_block1_constitution.pdf"
+    type: pdf
+    domain: law
+    language: en
+
+  - id: ignou_bpsc102_block2_organs_of_government
+    name: "IGNOU BPSC-102 Block 2 - Constitutional Government and Democracy in India"
+    url_or_path: "D:/L3Cube Labs/Law Sources Updated/cleaned_v2/bpsc102_block2_organs_of_government.pdf"
+    type: pdf
+    domain: law
+    language: en
+
+  - id: ignou_maee002_block1a_regulatory_dispute_resolution
+    name: "IGNOU MAEE-002 Block 1(A) - Regulatory and Dispute Resolution Law"
+    url_or_path: "D:/L3Cube Labs/Law Sources Updated/cleaned_v2/maee002_block1a_regulatory_and_dispute_resolution_law.pdf"
+    type: pdf
+    domain: law
+    language: en

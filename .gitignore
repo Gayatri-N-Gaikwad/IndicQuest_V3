@@ -32,6 +32,7 @@ data/raw/*
 !data/raw/.gitkeep
 data/chunks/*
 !data/chunks/.gitkeep
+data/chunks_law/
 data/qa/*
 !data/qa/.gitkeep
 data/validated/*
